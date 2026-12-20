@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #020202;
+  --color-graphite: #0A0A0B;
+  --color-panel: rgba(255, 255, 255, 0.03);
+  --color-panel-2: rgba(255, 255, 255, 0.05);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-silver: #A1A1AA;
+  --color-data: #E2E2E2;
+  --color-amber: #FFB800;
+  --color-amber-soft: rgba(255, 184, 0, 0.16);
+  --color-crimson: #FF3333;
+  --color-crimson-soft: rgba(255, 51, 51, 0.14);
+  
+  --font-technical: "JetBrains Mono", "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian text-data font-technical overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255, 184, 0, 0.02) 0%, transparent 80%),
+      url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+  }
+}
+
+@layer components {
+  .cockpit-panel {
+    @apply bg-panel border border-border backdrop-blur-sm relative overflow-hidden;
+  }
+
+  .tactical-border {
+    @apply border-l border-amber/40 relative;
+  }
+  
+  .tactical-border::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-1 bg-amber;
+  }
+
+  .hud-header {
+    @apply bg-white/5 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] font-bold text-silver;
+    border-left: 2px solid var(--color-amber);
+  }
+
+  .hud-label {
+    @apply text-[8px] uppercase tracking-widest text-silver font-medium;
+  }
+
+  .amber-glow {
+    text-shadow: 0 0 8px rgba(255, 184, 0, 0.4);
+  }
+
+  .crimson-glow {
+    text-shadow: 0 0 8px rgba(255, 51, 51, 0.4);
+  }
+
+  /* Hairline Divider */
+  .divider-h {
+    @apply h-[1px] w-full bg-border;
+  }
+
+  .divider-v {
+    @apply w-[1px] h-full bg-border;
+  }
+}
+
+/* Scanline and Noise */
+.scanlines {
+  @apply fixed inset-0 pointer-events-none z-50;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.05) 50%
+  );
+  background-size: 100% 2px;
+}
+
+.grain {
+  @apply fixed inset-0 pointer-events-none z-50 opacity-[0.02];
+  background-image: url("https://www.transparenttextures.com/patterns/xv.png");
+}
+
+.hud-grid {
+  @apply fixed inset-0 pointer-events-none opacity-[0.01];
+  background-image: linear-gradient(rgba(255, 184, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 184, 0, 0.1) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Animations */
+@keyframes pulse-amber {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
